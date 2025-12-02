@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cv Quizz Avansert</title>
+    
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 800px;
+        background: #ffffff;
+        margin: 40px 20px;
+        padding: 40px 60px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        border-radius: 12px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #1a1a1a;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: 600;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        border-bottom: 2px solid #eaeaea;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+
+    p { margin-bottom: 1.5em; }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    a:hover { color: #0056b3; }
+
+    ul, ol {
+        margin-bottom: 1.5em;
+        padding-left: 20px;
+    }
+
+    li { margin-bottom: 0.5em; }
+
+    code {
+        background-color: #f1f1f1;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 0.9em;
+        color: #d63384;
+    }
+
+    pre {
+        background-color: #2d2d2d;
+        color: #f8f8f2;
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 1.5em;
+    }
+
+    pre code {
+        background-color: transparent;
+        color: inherit;
+        padding: 0;
+    }
+
+    blockquote {
+        border-left: 4px solid #007bff;
+        margin: 0 0 1.5em 0;
+        padding: 10px 20px;
+        background-color: #f8f9fa;
+        color: #555;
+        font-style: italic;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #eaeaea;
+        margin: 2em 0;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white !important;
+        border-radius: 6px;
+        text-align: center;
+        margin: 20px 0;
+        transition: background-color 0.2s;
+    }
+
+    .nav-link:hover {
+        background-color: #0056b3;
+    }
+
+    .nav-top {
+        margin-bottom: 30px;
+    }
+
+    .nav-bottom {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eaeaea;
+    }
+
+    /* Quiz specific styles */
+    .quiz-option {
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+    }
+
+    .quiz-option input[type="radio"] {
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    .quiz-option label {
+        cursor: pointer;
+    }
+
+    .quiz-option.correct {
+        background-color: #d4edda;
+        border: 2px solid #28a745;
+    }
+
+    .quiz-option.incorrect {
+        background-color: #f8d7da;
+        border: 2px solid #dc3545;
+    }
+
+    .submit-quiz-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin: 30px 0;
+        transition: background-color 0.2s;
+    }
+
+    .submit-quiz-btn:hover {
+        background-color: #218838;
+    }
+
+    .submit-quiz-btn:disabled {
+        background-color: #6c757d;
+        cursor: not-allowed;
+    }
+
+    .quiz-results {
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: none;
+    }
+
+    .quiz-results.show {
+        display: block;
+    }
+
+    .quiz-results.pass {
+        background-color: #d4edda;
+        color: #155724;
+        border: 2px solid #28a745;
+    }
+
+    .quiz-results.fail {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 2px solid #dc3545;
+    }
+
+    .question-block {
+        margin: 30px 0;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .container {
+            margin: 0;
+            padding: 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        h1 { font-size: 2rem; }
+    }
+</style>
+
+    
+<script>
+const correctAnswers = {"1": "Gurobi, CPLEX og MINOS", "2": "Decision Modelling and Analysis", "3": "I 10. klasse", "4": "MES og ERP systemer", "5": "Studenten var \u00e5tte \u00e5r eldre enn henne", "6": "H&M Emil Jensen G\u00e5rden Drammen", "7": "Analytic Solver", "8": "Fra 8. klasse til 3. klasse p\u00e5 VGS (grade 8 to 12)", "9": "August 2024"};
+
+// Update progress counter
+function updateProgress() {
+    const totalQuestions = Object.keys(correctAnswers).length;
+    let answeredCount = 0;
+    
+    for (let qNum in correctAnswers) {
+        const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+        if (selectedOption) {
+            answeredCount++;
+        }
+    }
+    
+    const progressDiv = document.getElementById('quiz-progress');
+    if (progressDiv) {
+        progressDiv.textContent = `Besvart: ${answeredCount} av ${totalQuestions} spørsmål`;
+        
+        // Change color based on completion
+        if (answeredCount === totalQuestions) {
+            progressDiv.style.color = '#28a745'; // Green when all answered
+        } else {
+            progressDiv.style.color = '#555'; // Gray otherwise
+        }
+    }
+}
+
+// Add event listeners to all radio buttons
+document.addEventListener('DOMContentLoaded', function() {
+    const allRadios = document.querySelectorAll('input[type="radio"]');
+    allRadios.forEach(radio => {
+        radio.addEventListener('change', updateProgress);
+    });
+    
+    // Initial update
+    updateProgress();
+});
+
+function checkQuiz() {
+    const totalQuestions = Object.keys(correctAnswers).length;
+    let answeredCount = 0;
+    
+    // Count answered questions
+    for (let qNum in correctAnswers) {
+        const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+        if (selectedOption) {
+            answeredCount++;
+        }
+    }
+    
+    // Confirm if not all questions are answered
+    if (answeredCount < totalQuestions) {
+        const unanswered = totalQuestions - answeredCount;
+        const confirmMsg = `Du har ikke svart på alle spørsmålene. ${unanswered} spørsmål er ubesvart. Vil du fortsatt sjekke svarene?`;
+        if (!confirm(confirmMsg)) {
+            return; // Cancel submission
+        }
+    }
+    
+    let correct = 0;
+    let incorrect = 0;
+    
+    // Check each question
+    for (let qNum in correctAnswers) {
+        const correctAnswer = correctAnswers[qNum];
+        const checkboxes = document.querySelectorAll(`input[name="q${qNum}"]:checked`);
+        
+        let selectedAnswers = [];
+        checkboxes.forEach(cb => selectedAnswers.push(cb.value));
+        
+        const isCorrect = selectedAnswers.length === 1 && selectedAnswers[0] === correctAnswer;
+        
+        // Mark all options for this question
+        const allOptions = document.querySelectorAll(`input[name="q${qNum}"]`);
+        allOptions.forEach(opt => {
+            const optionDiv = opt.parentElement;
+            optionDiv.classList.remove('correct', 'incorrect');
+            
+            // Check if this is the correct answer first
+            if (opt.value === correctAnswer) {
+                optionDiv.classList.add('correct');
+            } 
+            // Only mark as incorrect if it's NOT the correct answer AND it's selected
+            else if (opt.checked) {
+                optionDiv.classList.add('incorrect');
+            }
+        });
+        
+        if (isCorrect) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    }
+    
+    // Display results
+    const resultsDiv = document.getElementById('quiz-results');
+    const percentage = Math.round((correct / totalQuestions) * 100);
+    const passed = percentage >= 50;
+    
+    resultsDiv.className = 'quiz-results show ' + (passed ? 'pass' : 'fail');
+    resultsDiv.innerHTML = `
+        <p>Resultat: ${correct} av ${totalQuestions} riktige (${percentage}%)</p>
+        <p>${passed ? '✓ Bestått!' : '✗ Ikke bestått. Prøv igjen!'}</p>
+    `;
+    
+    // Scroll to results
+    resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    
+    // Disable checkboxes after submission
+    const allRadios = document.querySelectorAll('input[type="radio"]');
+    allRadios.forEach(rb => rb.disabled = true);
+    
+    // Disable submit button
+    const submitBtn = document.querySelector('.submit-quiz-btn');
+    if (submitBtn) submitBtn.disabled = true;
+}
+</script>
+
+</head>
+<body>
+    <div class="container">
+        <div class="nav-top"><div class="nav-link"><a href="../index.html" class="nav-link">← Tilbake til oversikt</a></div></div>
+        <h1>Quiz: Ekspert-nivå - Cassandra Enlien</h1>
+<p>Denne quizen er designet for å teste om du <em>virkelig</em> har lest detaljene i CV-en. Her må du ha fått med deg "den lille skriften".</p>
+<hr />
+<h2>Del 1: Detaljer i utdanningen</h2>
+<div class="question-block" id="question-1">
+<p><strong>1. I beskrivelsen av mastergraden nevnes det spesifikke "solvers" som brukes sammen med modelleringsspråket AMPL. Hvilke tre er nevnt?</strong></p>
+<div class="quiz-option" id="option-q1_opt1">
+<input type="radio" id="q1_opt1" name="q1" value="Gurobi, CPLEX og Mosek">
+<label for="q1_opt1">Gurobi, CPLEX og Mosek</label>
+</div>
+<div class="quiz-option" id="option-q1_opt2">
+<input type="radio" id="q1_opt2" name="q1" value="Gurobi, CPLEX og MINOS">
+<label for="q1_opt2">Gurobi, CPLEX og MINOS</label>
+</div>
+<div class="quiz-option" id="option-q1_opt3">
+<input type="radio" id="q1_opt3" name="q1" value="CPLEX, Xpress og Gurobi">
+<label for="q1_opt3">CPLEX, Xpress og Gurobi</label>
+</div>
+<div class="quiz-option" id="option-q1_opt4">
+<input type="radio" id="q1_opt4" name="q1" value="MINOS, Baron og Ipopt">
+<label for="q1_opt4">MINOS, Baron og Ipopt</label>
+</div>
+</div>
+<div class="question-block" id="question-2">
+<p><strong>2. Hvilket spesifikt fag (elective) fra bacheloren trekkes frem som "Especially relevant" i beskrivelsen av mastergraden?</strong></p>
+<div class="quiz-option" id="option-q2_opt1">
+<input type="radio" id="q2_opt1" name="q2" value="Algorithms and Computer Programming in Python">
+<label for="q2_opt1">Algorithms and Computer Programming in Python</label>
+</div>
+<div class="quiz-option" id="option-q2_opt2">
+<input type="radio" id="q2_opt2" name="q2" value="Mathematical Optimization">
+<label for="q2_opt2">Mathematical Optimization</label>
+</div>
+<div class="quiz-option" id="option-q2_opt3">
+<input type="radio" id="q2_opt3" name="q2" value="Decision Modelling and Analysis">
+<label for="q2_opt3">Decision Modelling and Analysis</label>
+</div>
+<div class="quiz-option" id="option-q2_opt4">
+<input type="radio" id="q2_opt4" name="q2" value="Difference and Differential equations">
+<label for="q2_opt4">Difference and Differential equations</label>
+</div>
+</div>
+<div class="question-block" id="question-3">
+<p><strong>3. På ungdomsskolen (Marienlyst) fullførte hun pensum for videregående skole (Vg1) i matematikk. Når gjorde hun dette?</strong></p>
+<div class="quiz-option" id="option-q3_opt1">
+<input type="radio" id="q3_opt1" name="q3" value="I 8. klasse">
+<label for="q3_opt1">I 8. klasse</label>
+</div>
+<div class="quiz-option" id="option-q3_opt2">
+<input type="radio" id="q3_opt2" name="q3" value="I 9. klasse">
+<label for="q3_opt2">I 9. klasse</label>
+</div>
+<div class="quiz-option" id="option-q3_opt3">
+<input type="radio" id="q3_opt3" name="q3" value="I 10. klasse">
+<label for="q3_opt3">I 10. klasse</label>
+</div>
+<div class="quiz-option" id="option-q3_opt4">
+<input type="radio" id="q3_opt4" name="q3" value="Sommeren før VGS">
+<label for="q3_opt4">Sommeren før VGS</label>
+</div>
+</div>
+<h2>Del 2: Arbeidserfaring i detalj</h2>
+<div class="question-block" id="question-4">
+<p><strong>4. I sommerjobben hos BAMA hentet hun ut data fra to spesifikke systemtyper. Hvilke?</strong></p>
+<div class="quiz-option" id="option-q4_opt1">
+<input type="radio" id="q4_opt1" name="q4" value="SAP og Salesforce">
+<label for="q4_opt1">SAP og Salesforce</label>
+</div>
+<div class="quiz-option" id="option-q4_opt2">
+<input type="radio" id="q4_opt2" name="q4" value="MES og ERP systemer">
+<label for="q4_opt2">MES og ERP systemer</label>
+</div>
+<div class="quiz-option" id="option-q4_opt3">
+<input type="radio" id="q4_opt3" name="q4" value="SQL-databaser og Excel-ark">
+<label for="q4_opt3">SQL-databaser og Excel-ark</label>
+</div>
+<div class="quiz-option" id="option-q4_opt4">
+<input type="radio" id="q4_opt4" name="q4" value="CRM og SCM systemer">
+<label for="q4_opt4">CRM og SCM systemer</label>
+</div>
+</div>
+<div class="question-block" id="question-5">
+<p><strong>5. Som privatlærer (Private tutor) i 2018, hva var spesielt med studenten hun underviste?</strong></p>
+<div class="quiz-option" id="option-q5_opt1">
+<input type="radio" id="q5_opt1" name="q5" value="Studenten var en doktorgradsstipendiat">
+<label for="q5_opt1">Studenten var en doktorgradsstipendiat</label>
+</div>
+<div class="quiz-option" id="option-q5_opt2">
+<input type="radio" id="q5_opt2" name="q5" value="Studenten var åtte år eldre enn henne">
+<label for="q5_opt2">Studenten var åtte år eldre enn henne</label>
+</div>
+<div class="quiz-option" id="option-q5_opt3">
+<input type="radio" id="q5_opt3" name="q5" value="Studenten var hennes egen lærer">
+<label for="q5_opt3">Studenten var hennes egen lærer</label>
+</div>
+<div class="quiz-option" id="option-q5_opt4">
+<input type="radio" id="q5_opt4" name="q5" value="Studenten strøk i faget før hun hjalp til">
+<label for="q5_opt4">Studenten strøk i faget før hun hjalp til</label>
+</div>
+</div>
+<div class="question-block" id="question-6">
+<p><strong>6. Hva er det fullstendige navnet på H&M-butikken hun jobbet i?</strong></p>
+<div class="quiz-option" id="option-q6_opt1">
+<input type="radio" id="q6_opt1" name="q6" value="H&M Drammen Sentrum">
+<label for="q6_opt1">H&M Drammen Sentrum</label>
+</div>
+<div class="quiz-option" id="option-q6_opt2">
+<input type="radio" id="q6_opt2" name="q6" value="H&M Gulskogen Senter">
+<label for="q6_opt2">H&M Gulskogen Senter</label>
+</div>
+<div class="quiz-option" id="option-q6_opt3">
+<input type="radio" id="q6_opt3" name="q6" value="H&M Emil Jensen Gården Drammen">
+<label for="q6_opt3">H&M Emil Jensen Gården Drammen</label>
+</div>
+<div class="quiz-option" id="option-q6_opt4">
+<input type="radio" id="q6_opt4" name="q6" value="H&M Torget Vest">
+<label for="q6_opt4">H&M Torget Vest</label>
+</div>
+</div>
+<h2>Del 3: Ferdigheter og "Det lille ekstra"</h2>
+<div class="question-block" id="question-7">
+<p><strong>7. Under "Technical skills" nevnes et spesifikt tilleggsverktøy for Excel. Hvilket?</strong></p>
+<div class="quiz-option" id="option-q7_opt1">
+<input type="radio" id="q7_opt1" name="q7" value="Power Query">
+<label for="q7_opt1">Power Query</label>
+</div>
+<div class="quiz-option" id="option-q7_opt2">
+<input type="radio" id="q7_opt2" name="q7" value="VBA Macros">
+<label for="q7_opt2">VBA Macros</label>
+</div>
+<div class="quiz-option" id="option-q7_opt3">
+<input type="radio" id="q7_opt3" name="q7" value="Analytic Solver">
+<label for="q7_opt3">Analytic Solver</label>
+</div>
+<div class="quiz-option" id="option-q7_opt4">
+<input type="radio" id="q7_opt4" name="q7" value="Tableau add-in">
+<label for="q7_opt4">Tableau add-in</label>
+</div>
+</div>
+<div class="question-block" id="question-8">
+<p><strong>8. Hvor lenge har hun studert spansk ifølge språk-seksjonen?</strong></p>
+<div class="quiz-option" id="option-q8_opt1">
+<input type="radio" id="q8_opt1" name="q8" value="Fra 1. til 10. klasse">
+<label for="q8_opt1">Fra 1. til 10. klasse</label>
+</div>
+<div class="quiz-option" id="option-q8_opt2">
+<input type="radio" id="q8_opt2" name="q8" value="Fra 8. klasse til 3. klasse på VGS (grade 8 to 12)">
+<label for="q8_opt2">Fra 8. klasse til 3. klasse på VGS (grade 8 to 12)</label>
+</div>
+<div class="quiz-option" id="option-q8_opt3">
+<input type="radio" id="q8_opt3" name="q8" value="Kun på universitetet">
+<label for="q8_opt3">Kun på universitetet</label>
+</div>
+<div class="quiz-option" id="option-q8_opt4">
+<input type="radio" id="q8_opt4" name="q8" value="Ett år på utveksling">
+<label for="q8_opt4">Ett år på utveksling</label>
+</div>
+</div>
+<div class="question-block" id="question-9">
+<p><strong>9. Hvilken dato (måned og år) startet hun som "Bachelor assistant" ved NHH?</strong></p>
+<div class="quiz-option" id="option-q9_opt1">
+<input type="radio" id="q9_opt1" name="q9" value="August 2023">
+<label for="q9_opt1">August 2023</label>
+</div>
+<div class="quiz-option" id="option-q9_opt2">
+<input type="radio" id="q9_opt2" name="q9" value="Januar 2024">
+<label for="q9_opt2">Januar 2024</label>
+</div>
+<div class="quiz-option" id="option-q9_opt3">
+<input type="radio" id="q9_opt3" name="q9" value="August 2024">
+<label for="q9_opt3">August 2024</label>
+</div>
+<div class="quiz-option" id="option-q9_opt4">
+<input type="radio" id="q9_opt4" name="q9" value="Juni 2025">
+<label for="q9_opt4">Juni 2025</label>
+</div>
+</div>
+<div id="quiz-progress" style="margin: 20px 0; font-size: 1.1rem; font-weight: 600; color: #555;"></div>
+<button class="submit-quiz-btn" onclick="checkQuiz()">Sjekk svar</button>
+<div class="quiz-results" id="quiz-results"></div>
+        <div class="nav-bottom"><div class="nav-link"><a href="../index.html" class="nav-link">← Tilbake til oversikt</a></div></div>
+    </div>
+</body>
+</html>

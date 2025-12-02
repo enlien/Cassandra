@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cv Sammendrag</title>
+    
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 800px;
+        background: #ffffff;
+        margin: 40px 20px;
+        padding: 40px 60px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        border-radius: 12px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #1a1a1a;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: 600;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        border-bottom: 2px solid #eaeaea;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+
+    p { margin-bottom: 1.5em; }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    a:hover { color: #0056b3; }
+
+    ul, ol {
+        margin-bottom: 1.5em;
+        padding-left: 20px;
+    }
+
+    li { margin-bottom: 0.5em; }
+
+    code {
+        background-color: #f1f1f1;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 0.9em;
+        color: #d63384;
+    }
+
+    pre {
+        background-color: #2d2d2d;
+        color: #f8f8f2;
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 1.5em;
+    }
+
+    pre code {
+        background-color: transparent;
+        color: inherit;
+        padding: 0;
+    }
+
+    blockquote {
+        border-left: 4px solid #007bff;
+        margin: 0 0 1.5em 0;
+        padding: 10px 20px;
+        background-color: #f8f9fa;
+        color: #555;
+        font-style: italic;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #eaeaea;
+        margin: 2em 0;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white !important;
+        border-radius: 6px;
+        text-align: center;
+        margin: 20px 0;
+        transition: background-color 0.2s;
+    }
+
+    .nav-link:hover {
+        background-color: #0056b3;
+    }
+
+    .nav-top {
+        margin-bottom: 30px;
+    }
+
+    .nav-bottom {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eaeaea;
+    }
+
+    /* Quiz specific styles */
+    .quiz-option {
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+    }
+
+    .quiz-option input[type="radio"] {
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    .quiz-option label {
+        cursor: pointer;
+    }
+
+    .quiz-option.correct {
+        background-color: #d4edda;
+        border: 2px solid #28a745;
+    }
+
+    .quiz-option.incorrect {
+        background-color: #f8d7da;
+        border: 2px solid #dc3545;
+    }
+
+    .submit-quiz-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin: 30px 0;
+        transition: background-color 0.2s;
+    }
+
+    .submit-quiz-btn:hover {
+        background-color: #218838;
+    }
+
+    .submit-quiz-btn:disabled {
+        background-color: #6c757d;
+        cursor: not-allowed;
+    }
+
+    .quiz-results {
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: none;
+    }
+
+    .quiz-results.show {
+        display: block;
+    }
+
+    .quiz-results.pass {
+        background-color: #d4edda;
+        color: #155724;
+        border: 2px solid #28a745;
+    }
+
+    .quiz-results.fail {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 2px solid #dc3545;
+    }
+
+    .question-block {
+        margin: 30px 0;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .container {
+            margin: 0;
+            padding: 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        h1 { font-size: 2rem; }
+    }
+</style>
+
+    
+</head>
+<body>
+    <div class="container">
+        <div class="nav-top"><div class="nav-link"><a href="index.html" class="nav-link">← Tilbake til oversikt</a></div></div>
+        <h1>Sammendrag av CV - Cassandra Enlien</h1>
+<p>Dette er en svært sterk CV for en student innen økonomi og administrasjon med spesialisering i dataanalyse og optimering. Her er en gjennomgang av innholdet og hva som skiller seg ut:</p>
+<h3><strong>Sammendrag av profilen</strong></h3>
+<p>Cassandra Enlien er en ambisiøs student som for tiden (per desember 2025) er i gang med en dobbel mastergrad ved <strong>NHH</strong> (Norges Handelshøyskole) og <strong>LSM</strong> (Louvain School of Management). Hun har en tydelig profil rettet mot <strong>Business Analytics</strong>, <strong>dataanalyse</strong> og <strong>matematisk optimering</strong>.</p>
+<h3><strong>Nøkkelpunkter fra CV-en:</strong></h3>
+<p><strong>1. Utdanning (Svært sterk):</strong><br />
+*   <strong>Dobbel Mastergrad (2025–2027):</strong> Hun tar to mastergrader samtidig. En i <em>Business Analytics</em> (NHH) og en i <em>Business Engineering/Supply Chain Management</em> (LSM). Dette viser stor arbeidskapasitet og faglig tyngde.<br />
+*   <strong>Bachelor fra NHH (2022–2025):</strong> Hun gikk ut med <strong>karakteren A</strong> i snitt, noe som er en fremragende prestasjon. Hun valgte tunge kvantitative fag som Python-programmering og matematisk optimering.<br />
+*   <strong>VGS:</strong> Gikk ut med 6.25 i snitt (trolig inkludert realfagspoeng), som indikerer at hun har vært en toppstudent over lang tid.</p>
+<p><strong>2. Arbeidserfaring (Relevant og imponerende):</strong><br />
+*   <strong>Bachelorassistent ved NHH (Aug 2024 – Nå):</strong> En betrodd stilling hvor hun leder andre studentassistenter. Dette viser lederegenskaper og at hun har tillit hos fakultetet.<br />
+*   <strong>Summer Intern hos BAMA (Sommeren 2025):</strong> Dette er kanskje det mest imponerende punktet for en potensiell arbeidsgiver. Hun brukte R (programmering) til å analysere produksjonsdata og lage modeller som var estimert å spare bedriften for <strong>3,6 millioner kroner</strong>. Dette viser at hun kan omsette teori til betydelig praktisk verdi.<br />
+*   <strong>Læringsassistent (MET2):</strong> Har undervist andre studenter i statistikk, noe som krever dyp faglig forståelse.</p>
+<p><strong>3. Tekniske ferdigheter:</strong><br />
+*   Hun har en solid verktøykasse for moderne analytiker-roller: <strong>Python, R, SQL, AMPL</strong> og Excel-løsere. Dette er svært ettertraktet kompetanse i finans, logistikk og konsulentbransjen.</p>
+<p><strong>4. Annet:</strong><br />
+*   Språkmektig (Norsk, Engelsk, Spansk).<br />
+*   Engasjert i studentforeningen (NHHI), som viser at hun er sosial og tar initiativ utenfor studiene.</p>
+<h3><strong>Konklusjon</strong></h3>
+<p>Denne CV-en beskriver en "toppkandidat". Kombinasjonen av ekstremt gode akademiske resultater, teknisk tunge fag (koding/matematikk) og relevant arbeidserfaring hvor hun kan vise til konkrete besparelser, gjør henne svært attraktiv for jobber innen finans, consulting, data science eller logistikk.</p>
+        <div class="nav-bottom"><div class="nav-link"><a href="index.html" class="nav-link">← Tilbake til oversikt</a></div></div>
+    </div>
+</body>
+</html>

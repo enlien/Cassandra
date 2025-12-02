@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cv Quizz Tekstsvar</title>
+    
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 800px;
+        background: #ffffff;
+        margin: 40px 20px;
+        padding: 40px 60px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        border-radius: 12px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #1a1a1a;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: 600;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        border-bottom: 2px solid #eaeaea;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+
+    p { margin-bottom: 1.5em; }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    a:hover { color: #0056b3; }
+
+    ul, ol {
+        margin-bottom: 1.5em;
+        padding-left: 20px;
+    }
+
+    li { margin-bottom: 0.5em; }
+
+    code {
+        background-color: #f1f1f1;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 0.9em;
+        color: #d63384;
+    }
+
+    pre {
+        background-color: #2d2d2d;
+        color: #f8f8f2;
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 1.5em;
+    }
+
+    pre code {
+        background-color: transparent;
+        color: inherit;
+        padding: 0;
+    }
+
+    blockquote {
+        border-left: 4px solid #007bff;
+        margin: 0 0 1.5em 0;
+        padding: 10px 20px;
+        background-color: #f8f9fa;
+        color: #555;
+        font-style: italic;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #eaeaea;
+        margin: 2em 0;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white !important;
+        border-radius: 6px;
+        text-align: center;
+        margin: 20px 0;
+        transition: background-color 0.2s;
+    }
+
+    .nav-link:hover {
+        background-color: #0056b3;
+    }
+
+    .nav-top {
+        margin-bottom: 30px;
+    }
+
+    .nav-bottom {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eaeaea;
+    }
+
+    /* Quiz specific styles */
+    .quiz-option {
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+    }
+
+    .quiz-option input[type="radio"] {
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    .quiz-option label {
+        cursor: pointer;
+    }
+
+    .quiz-option.correct {
+        background-color: #d4edda;
+        border: 2px solid #28a745;
+    }
+
+    .quiz-option.incorrect {
+        background-color: #f8d7da;
+        border: 2px solid #dc3545;
+    }
+
+    .submit-quiz-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin: 30px 0;
+        transition: background-color 0.2s;
+    }
+
+    .submit-quiz-btn:hover {
+        background-color: #218838;
+    }
+
+    .submit-quiz-btn:disabled {
+        background-color: #6c757d;
+        cursor: not-allowed;
+    }
+
+    .quiz-results {
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: none;
+    }
+
+    .quiz-results.show {
+        display: block;
+    }
+
+    .quiz-results.pass {
+        background-color: #d4edda;
+        color: #155724;
+        border: 2px solid #28a745;
+    }
+
+    .quiz-results.fail {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 2px solid #dc3545;
+    }
+
+    .question-block {
+        margin: 30px 0;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .container {
+            margin: 0;
+            padding: 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        h1 { font-size: 2rem; }
+    }
+</style>
+
+    
+<script>
+const correctAnswers = {};
+
+// Update progress counter
+function updateProgress() {
+    const totalQuestions = Object.keys(correctAnswers).length;
+    let answeredCount = 0;
+    
+    for (let qNum in correctAnswers) {
+        const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+        if (selectedOption) {
+            answeredCount++;
+        }
+    }
+    
+    const progressDiv = document.getElementById('quiz-progress');
+    if (progressDiv) {
+        progressDiv.textContent = `Besvart: ${answeredCount} av ${totalQuestions} spørsmål`;
+        
+        // Change color based on completion
+        if (answeredCount === totalQuestions) {
+            progressDiv.style.color = '#28a745'; // Green when all answered
+        } else {
+            progressDiv.style.color = '#555'; // Gray otherwise
+        }
+    }
+}
+
+// Add event listeners to all radio buttons
+document.addEventListener('DOMContentLoaded', function() {
+    const allRadios = document.querySelectorAll('input[type="radio"]');
+    allRadios.forEach(radio => {
+        radio.addEventListener('change', updateProgress);
+    });
+    
+    // Initial update
+    updateProgress();
+});
+
+function checkQuiz() {
+    const totalQuestions = Object.keys(correctAnswers).length;
+    let answeredCount = 0;
+    
+    // Count answered questions
+    for (let qNum in correctAnswers) {
+        const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+        if (selectedOption) {
+            answeredCount++;
+        }
+    }
+    
+    // Confirm if not all questions are answered
+    if (answeredCount < totalQuestions) {
+        const unanswered = totalQuestions - answeredCount;
+        const confirmMsg = `Du har ikke svart på alle spørsmålene. ${unanswered} spørsmål er ubesvart. Vil du fortsatt sjekke svarene?`;
+        if (!confirm(confirmMsg)) {
+            return; // Cancel submission
+        }
+    }
+    
+    let correct = 0;
+    let incorrect = 0;
+    
+    // Check each question
+    for (let qNum in correctAnswers) {
+        const correctAnswer = correctAnswers[qNum];
+        const checkboxes = document.querySelectorAll(`input[name="q${qNum}"]:checked`);
+        
+        let selectedAnswers = [];
+        checkboxes.forEach(cb => selectedAnswers.push(cb.value));
+        
+        const isCorrect = selectedAnswers.length === 1 && selectedAnswers[0] === correctAnswer;
+        
+        // Mark all options for this question
+        const allOptions = document.querySelectorAll(`input[name="q${qNum}"]`);
+        allOptions.forEach(opt => {
+            const optionDiv = opt.parentElement;
+            optionDiv.classList.remove('correct', 'incorrect');
+            
+            // Check if this is the correct answer first
+            if (opt.value === correctAnswer) {
+                optionDiv.classList.add('correct');
+            } 
+            // Only mark as incorrect if it's NOT the correct answer AND it's selected
+            else if (opt.checked) {
+                optionDiv.classList.add('incorrect');
+            }
+        });
+        
+        if (isCorrect) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    }
+    
+    // Display results
+    const resultsDiv = document.getElementById('quiz-results');
+    const percentage = Math.round((correct / totalQuestions) * 100);
+    const passed = percentage >= 50;
+    
+    resultsDiv.className = 'quiz-results show ' + (passed ? 'pass' : 'fail');
+    resultsDiv.innerHTML = `
+        <p>Resultat: ${correct} av ${totalQuestions} riktige (${percentage}%)</p>
+        <p>${passed ? '✓ Bestått!' : '✗ Ikke bestått. Prøv igjen!'}</p>
+    `;
+    
+    // Scroll to results
+    resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    
+    // Disable checkboxes after submission
+    const allRadios = document.querySelectorAll('input[type="radio"]');
+    allRadios.forEach(rb => rb.disabled = true);
+    
+    // Disable submit button
+    const submitBtn = document.querySelector('.submit-quiz-btn');
+    if (submitBtn) submitBtn.disabled = true;
+}
+</script>
+
+</head>
+<body>
+    <div class="container">
+        <div class="nav-top"><div class="nav-link"><a href="../index.html" class="nav-link">← Tilbake til oversikt</a></div></div>
+        <h1>Quiz: Åpne spørsmål - Cassandra Enlien</h1>
+<p>I denne quizen er det ingen svaralternativer. Du må formulere svarene selv basert på din kunnskap om CV-en.</p>
+<hr />
+<h2>Spørsmål</h2>
+<p><strong>1. Utdanningsløp</strong></p>
+<p>Beskriv kort hva som er spesielt med mastergraden Cassandra tar, inkludert hvilke to skoler som er involvert og hva de respektive masterne fokuserer på.</p>
+<p><strong>2. Økonomisk verdiskapning</strong></p>
+<p>Under sommerjobben hos BAMA gjorde hun en analyse som førte til en konkret anbefaling. Hva gikk denne anbefalingen ut på (hva var målet), og hvor stor var den estimerte årlige besparelsen?</p>
+<p><strong>3. Bacheloroppgaven/Bacheloren</strong></p>
+<p>I beskrivelsen av bacheloren ved NHH nevnes et kurs kalt "Decision Modelling and Analysis". Hva brukte de matematisk optimering til i dette kurset? Nevn minst to av de tre bruksområdene som er listet opp.</p>
+<p><strong>4. Rolle som Bachelorassistent</strong></p>
+<p>Hva er hovedansvarsområdene hennes i stillingen som "Bachelor assistant" ved NHH? Nevn minst to konkrete oppgaver.</p>
+<p><strong>5. Teknisk kompetanse</strong></p>
+<p>Nevn alle programmeringsspråk og modelleringsverktøy som er listet opp under "Technical skills" og i utdanningsbeskrivelsen.</p>
+<p><strong>6. VGS Prestasjoner</strong></p>
+<p>Hva var karaktersnittet hennes fra videregående, og hva sier CV-en om fraværet hennes?</p>
+<p><strong>7. Privatundervisning</strong></p>
+<p>Beskriv situasjonen rundt hennes rolle som "Private tutor" i 2018. Hvem underviste hun, og hvorfor ble hun valgt?</p>
+<hr />
+<div id="quiz-progress" style="margin: 20px 0; font-size: 1.1rem; font-weight: 600; color: #555;"></div>
+<button class="submit-quiz-btn" onclick="checkQuiz()">Sjekk svar</button>
+<div class="quiz-results" id="quiz-results"></div>
+        <div class="nav-bottom"><div class="nav-link"><a href="../index.html" class="nav-link">← Tilbake til oversikt</a></div></div>
+    </div>
+</body>
+</html>
